@@ -16,7 +16,7 @@
 	<li>
 <div align="justify">(atom expr) - T if expr is a symbol (atom)</div></li>
 	<li>
-<div align="justify">(cond (predicate_1 expr_1) ... (predicate_n expr_n)) = value expr_i when predicate_i is true - (cond ((atom (quote a)) (quote b)) ((quote t) (quote c))) = b.</div></li>
+<div align="justify">(cond (predicate_1 expr_1) ... (predicate_n expr_n)) - the value of expr_i when predicate_i is true - (cond ((atom (quote a)) (quote b)) ((quote t) (quote c))) = b.</div></li>
 	<li>
 <div align="justify">(label x 1) - 1 is assigned to x</div></li>
 	<li>
