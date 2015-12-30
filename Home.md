@@ -66,3 +66,5 @@
 </ol>
 <p align="justify">The extra functions are for printing, looping, block processing, list processing and integer arithmetic.</p>
 <p align="justify">The code isn’t documented because I intend to do that with a series of blog posts over the next few months or so. This being the first.</p>
+
+Because I was concentrating on writing the code I didn't really checked that everything works as expected. I'll be doing this over the next few months as I add error checking. The code and examples I've released work OK so only minor changes are probably needed, which is good because I'm running out of heap space! 
