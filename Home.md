@@ -24,7 +24,7 @@
 	<li>
 <div align="justify">(eval expr env) - Evaluate an expression within the current environment</div></li>
 </ol>
-<p align="justify">The aditoinal primitives added by me are:</p>
+<p align="justify">The additional primitives added by me are:</p>
 
 <ol>
 	<li>
