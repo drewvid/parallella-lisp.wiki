@@ -4,23 +4,23 @@
 
 <ol>
 	<li>
-<div align="justify">(quote expr) = expr</div></li>
+<div align="justify">(quote expr) - expr</div></li>
 	<li>
-<div align="justify">(car l) = the head of the list - (car (quote (1 2 3))) = 1</em></div></li>
+<div align="justify">(car l) - the head of the list - (car (quote (1 2 3))) = 1</em></div></li>
 	<li>
-<div align="justify">(cdr l) = the tail of the list - (cdr (quote (1 2 3))) = (2 3)</div></li>
+<div align="justify">(cdr l) - the tail of the list - (cdr (quote (1 2 3))) = (2 3)</div></li>
 	<li>
-<div align="justify">(cons expr1 expr2) = cons constructs lists and is the inverse of car and cdr - (cons (quote a) (quote (b c))) = (a b c)</div></li>
+<div align="justify">(cons expr1 expr2) - cons constructs lists and is the inverse of car and cdr - (cons (quote a) (quote (b c))) = (a b c)</div></li>
 	<li>
-<div align="justify">(equal symbol1 symbol2) = T if symbol1 = symbol2 - (equal (car (quote (a b))) (quote a)) = true (t)</div></li>
+<div align="justify">(equal symbol1 symbol2) - T if symbol1 = symbol2 - (equal (car (quote (a b))) (quote a)) = true (t)</div></li>
 	<li>
-<div align="justify">(atom expr) = T if expr is a symbol (atom)</div></li>
+<div align="justify">(atom expr) - T if expr is a symbol (atom)</div></li>
 	<li>
 <div align="justify">(cond (predicate_1 expr_1) ... (predicate_n expr_n)) = value expr_i when predicate_i is true - (cond ((atom (quote a)) (quote b)) ((quote t) (quote c))) = b.</div></li>
 	<li>
-<div align="justify">(label x 1) = 1 is assigned to x</div></li>
+<div align="justify">(label x 1) - 1 is assigned to x</div></li>
 	<li>
-<div align="justify">(label ff (lambda (x y) (cons (car x) y))) defines the function ff - (ff '(a b) (cdr '(c d))) = (a d)</div></li>
+<div align="justify">(label ff (lambda (x y) (cons (car x) y))) - defines the function ff - (ff '(a b) (cdr '(c d))) = (a d)</div></li>
 	<li>
 <div align="justify">(eval expr env) - Evaluate expression withing the current env</div></li>
 </ol>
