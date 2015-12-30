@@ -4,25 +4,25 @@
 
 <ol>
 	<li>
-<div align="justify">value (QUOTE e) = e;</div></li>
+<div align="justify">(quote expr) = expr</div></li>
 	<li>
-<div align="justify">value (CAR e) = the first element of value e. Thus value (CAR (QUOTE (A B C))) = A. <em>Where e is a non-empty list;</em></div></li>
+<div align="justify">(car l) = the head of the list - (car (quote (1 2 3))) = 1</em></div></li>
 	<li>
-<div align="justify">value (CDR e) = the list that remains when the first element of value e is deleted. Thus value (CDR (QUOTE (A B C))) = (B C). <em>Where e is a non-empty list;</em></div></li>
+<div align="justify">(cdr l) = the tail of the list - (cdr (quote (1 2 3))) = (2 3)</div></li>
 	<li>
-<div align="justify">value (CONS el e2) = the list that results from prefixing value el onto the list value e2. Thus value (CONS (QUOTE A) (QUOTE (B C))) = (A B C);</div></li>
+<div align="justify">(cons expr1 expr2) = cons constructs lists and is the inverse of car and cdr - (cons (quote a) (quote (b c))) = (a b c)</div></li>
 	<li>
-<div align="justify">value (EQUAL e1 e2) is T if value e1 = value e2. Otherwise, its value is NIL. Thus value (EQUAL (CAR (QUOTE (A B))) (QUOTE A)) = T;</div></li>
+<div align="justify">(equal symbol1 symbol2) = T if symbol1 = symbol2 - (equal (car (quote (a b))) (quote a)) = true (t)</div></li>
 	<li>
-<div align="justify">value (ATOM e) = T if value e is an atom; otherwise its value is NIL;</div></li>
+<div align="justify">(atom expr) = T if expr is a symbol (atom)</div></li>
 	<li>
-<div align="justify">value (COND(p1 e1) ... (pn en)) = value ei, where pi is the the first of the p's whose value is not NIL. Thus value (COND ((ATOM (QUOTE A)) (QUOTE B)) ((QUOTE T) (QUOTE C))) = B.</div></li>
+<div align="justify">(cond (predicate_1 expr_1) ... (predicate_n expr_n)) = value expr_i when predicate_i is true - (cond ((atom (quote a)) (quote b)) ((quote t) (quote c))) = b.</div></li>
 	<li>
-<div align="justify">An atom v, regarded as a variable, may have a value.</div></li>
+<div align="justify">(label x 1) = 1 is assigned to x</div></li>
 	<li>
-<div align="justify">value ((LAMBDA (v1 ... vn) e) e1 ... en) is the same as value e but in an environment in which the variables v1 ... vn take the values of the expressions e1 ... en in the original environment.</div></li>
+<div align="justify">(label ff (lambda (x y) (cons (car x) y))) defines the function ff - (ff '(a b) (cdr '(c d))) = (a d)</div></li>
 	<li>
-<div align="justify">The above rules for evaluating LISP expressions can themselves be expressed as a LISP function (EVAL e a), where e is an expression to be evaluated, and a is a list of variable-value pairs</div></li>
+<div align="justify">(eval expr env) - Evaluate expression withing the current env</div></li>
 </ol>
 <p align="justify">The aditoinal primitives added by me are:</p>
 
