@@ -22,7 +22,7 @@
 	<li>
 <div align="justify">(label ff (lambda (x y) (cons (car x) y))) - defines the function ff - (ff '(a b) (cdr '(c d))) = (a d)</div></li>
 	<li>
-<div align="justify">(eval expr env) - Evaluate expression withing the current env</div></li>
+<div align="justify">(eval expr env) - Evaluate an expression within the current environment</div></li>
 </ol>
 <p align="justify">The aditoinal primitives added by me are:</p>
 
@@ -64,5 +64,5 @@
 	<li>
 <div align="justify">=</div></li>
 </ol>
-<p align="justify">The difference is accounted for by the extra functions for printing, looping, block processing, list processing and integer arithmetic.</p>
+<p align="justify">The extra functions are for printing, looping, block processing, list processing and integer arithmetic.</p>
 <p align="justify">The code isn’t documented because I intend to do that with a series of blog posts over the next few months or so. This being the first.</p>
