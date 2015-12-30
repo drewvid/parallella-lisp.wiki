@@ -66,7 +66,3 @@
 </ol>
 <p align="justify">The difference is accounted for by the extra functions for printing, looping, block processing, list processing and integer arithmetic.</p>
 <p align="justify">The code isn’t documented because I intend to do that with a series of blog posts over the next few months or so. This being the first.</p>
-<p align="justify">The code is hosted on github. There you can find two versions of LISP - a version for the Parallella board with no garbage collection and one with rudimentary garbage collection which compiles and runs on a standard computer.</p>
-
-<h1>The implementation</h1>
-<p align="justify">The most important part of a LISP implementation is the function EVAL. While this is the case Idid in fact start by implementing the READ and PRINT functions first after deciding on  am appropriate data structure for linked lists.</p>
