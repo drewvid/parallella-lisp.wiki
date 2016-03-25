@@ -1,4 +1,5 @@
-![](https://onweb3.files.wordpress.com/2016/03/adapteva.jpg?w=450&h=329)This series of blog posts describes the [Parrallella-LISP](https://github.com/drewvid/parallella-lisp) source code and how to build applications requiring a combination of symbolic and numeric computation. To this end, two example applications will also be blogged about. The first application represents the meaning of documents with vector semantics and the second, extracts contours from binary images.
+![](https://onweb3.files.wordpress.com/2016/03/adapteva.jpg?w=450&h=329)
+This series of blog posts describes the [Parrallella-LISP](https://github.com/drewvid/parallella-lisp) source code and how to build applications requiring a combination of symbolic and numeric computation. To this end, two example applications will also be blogged about. The first application represents the meaning of documents with vector semantics and the second, extracts contours from binary images.
 
 If you want to understand the examples or modify the source in any way then you need to know how to compile the LISP interpreter to run on the Parallella board and a little bit about the runtime environment.
 
