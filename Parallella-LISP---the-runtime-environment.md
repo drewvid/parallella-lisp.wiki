@@ -243,7 +243,8 @@ The freelists are created from the arrays freeNodeArray, freeNameArray and freeS
             memory->data[id].freelist = (node *)device_ptr(base, ptr);
         }
     }
-}</rows;> </pre>
+} 
+</pre>
 
 ### Accessing shared memory on each core
 
@@ -384,7 +385,8 @@ When processing has finished, the history list for each core is printed out afte
             prGlobals(memory, id);
         }
     }
-}</rows;> </pre>
+}
+</pre>
 
 ### Summary
 
