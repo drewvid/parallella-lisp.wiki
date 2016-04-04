@@ -229,12 +229,18 @@ Shared memory is initialised by function init_ememory located in libhost.c. This
 
 The freelists are created from the arrays freeNodeArray, freeNameArray and freeStringArray. For example, the procedure createFreelist, will make the node->next of freeNodeArray[n] point to freeNodeArray[n+1] thus creating a linked list. The procedure device_ptr, referenced below, converts a host pointer to a device pointer.
 
-<pre style="margin-left: 80px">
+<pre style="margin-left: 40px">
+//
+// create the freelist for node allocation on the device
+//
 void createFreelist(ememory *memory, int rows, int cols) {
     int id, k;
     node *freeNodeArray;
     char *base = (char *)memory;
-    for (int i=0; i<rows; i++)="" {="" for="" (int="" j="0;" j<cols;="" j++)="" id="(cols" *="" i)="" +="" j;="" freenodearray="memory-">data[id].freeNodeArray;
+    for (int i=0; i<rows; i++) {
+        for (int j=0; j<cols; j++) {
+            id = (cols * i) + j;
+            freeNodeArray = memory->data[id].freeNodeArray;
             for (k = 0; k < FREEOBJECT - 1; k++) {
                 char *ptr = (char *)&freeNodeArray[k + 1];
                 freeNodeArray[k].next = (node *)device_ptr(base, ptr);
@@ -246,7 +252,7 @@ void createFreelist(ememory *memory, int rows, int cols) {
             memory->data[id].freelist = (node *)device_ptr(base, ptr);
         }
     }
-} 
+}
 </pre>
 
 ### Accessing shared memory on each core
@@ -377,11 +383,20 @@ The REPL is called by function main located in device_main.c.
 
 When processing has finished, the history list for each core is printed out after uploading the ememory structure from the device. The code to handle lists is pretty much the same except that procedures are needed for converting between host and device pointers so that structure elements can be accessed. The values of important global variables are also printed out such as the size of the ememory data structure and the number of nodes allocated. All of this happens in function process_ememory.
 
-<pre style="margin-left: 40px">void process_ememory(e_mem_t *emem, ememory *memory, int rows, int cols) {
+<pre style="margin-left: 40px">
+void process_ememory(e_mem_t *emem, ememory *memory, int rows, int cols) {
     e_read(emem, 0, 0, 0x0, memory, sizeof(ememory));
-    for (int i=0; i<rows; i++)="" {="" for="" (int="" j="0;" j<cols;="" j++)="" int="" id="(cols" *="" i)="" +="" j;="" nullptr="dr_node((node" *)(memory-="">data[id].NULLPTR));
+    for (int i=0; i<rows; i++) {
+        for (int j=0; j<cols; j++) {
+            int id = (cols * i) + j;
+            NULLPTR = dr_node((node *)(memory->data[id].NULLPTR));
             history = dr_node(memory->data[id].history);
+            int n = 1;
             for (node *ptr = history; ptr != NULLPTR; ptr = cdr(ptr)) {
+                if (n) {
+                    printf("> ");
+                }
+                n = !n;
                 print(car(ptr));
                 printf("\n\n");
             }
