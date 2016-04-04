@@ -65,11 +65,11 @@ int main(int argc, char *argv[]) {
     // init the device and get platform data
     //
     if (E_OK != e_init(NULL)) {
-        fprintf(stderr, "\nERROR: epiphany initialization failed!\n\n");
+        fprintf(stderr, "\nERROR: epiphinay initialization failed!\n\n");
         exit(1);
     }
     if (E_OK != e_reset_system() ) {
-        fprintf(stderr, "\nWARNING: epiphany system rest failed!\n\n");
+        fprintf(stderr, "\nWARNING: epiphinay system rest failed!\n\n");
     }
     fprintf(stderr, "Getting platform info\n");
     if ( E_OK != e_get_platform_info(&platform) ) {
@@ -163,7 +163,7 @@ struct node {
 An array of this structure is defined in advance and stored with the other data needed by the interpreter in "structure edata":
 
 ```
-struct edata {
+struct DIRECTIVE edata {
     int id;
     int ememory_size;
     int node_size;
