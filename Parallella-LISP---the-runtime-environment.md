@@ -227,9 +227,10 @@ Shared memory is initialised by function init_ememory located in libhost.c. This
 
 ### Initializing the freelists
 
-The freelists are created from the arrays freeNodeArray, freeNameArray and freeStringArray. For example, the procedure createFreelist, will make the cdr of freeNodeArray[n] point to freeNodeArray[n+1] thus creating a linked list. The procedure device_ptr, referenced below, converts a host pointer to a device pointer.
+The freelists are created from the arrays freeNodeArray, freeNameArray and freeStringArray. For example, the procedure createFreelist, will make the node->next of freeNodeArray[n] point to freeNodeArray[n+1] thus creating a linked list. The procedure device_ptr, referenced below, converts a host pointer to a device pointer.
 
-<pre style="margin-left: 40px">void createFreelist(ememory *memory, int rows, int cols) {
+<pre style="margin-left: 80px">
+void createFreelist(ememory *memory, int rows, int cols) {
     int id, k;
     node *freeNodeArray;
     char *base = (char *)memory;
