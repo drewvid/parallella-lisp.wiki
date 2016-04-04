@@ -233,7 +233,7 @@ ememory *init_ememory(int argc, char *argv[], int rows, int cols) {
 
 ### Initializing the freelists
 
-The freelists are created from the arrays freeNodeArray, freeNameArray and freeStringArray. For example, the procedure createFreelist, will make the node->next of freeNodeArray[n] point to freeNodeArray[n+1] thus creating a linked list. The procedure device_ptr, referenced below, converts a host pointer to a device pointer.
+The freelists are created from the arrays freeNodeArray, freeNameArray and freeStringArray. For example, the procedure createFreelist, will make freeNodeArray[n].next point to freeNodeArray[n+1] thus creating a linked list. The procedure device_ptr, referenced below, converts a host pointer to a device pointer.
 
 ```
 //
