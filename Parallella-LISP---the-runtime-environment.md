@@ -12,48 +12,50 @@ There are two versions of Parallella LISP. One with Garbage Collection (GC) and 
 *   device code: device_main.c, libdevice.c, libplisp.c - compiles to fl-device.srec
 
 The host code loads the LISP interpreter (device code) contained in fl-device.srec onto the board and prints out the results. To build LISP for the parallella in either of the above mentioned directories type:
-
+```
 make build  
 or  
 ./build.sh
-
+```
 To run LISP type:
-
+```
 make run  
 or  
 ./run.sh
-
+```
 The shell script plisp, executes the code contained in a single file on each core:
-
+```
 ./plisp prog.lisp
-
+```
 If you would like to build lisp to run on Linux or the host then type:
-
+```
 make
-
+```
 This produces two identical executables which you can run by typing:
-
+```
 ./fl  
 or  
 ./onefile
-
+```
 Both onefile and fl are callable with a filename. If no filename is given then testfuncs.lisp is interpreted. For instance, to interpret the code that will run on core 3 type:
-
+```
 ./fl code/p2.lisp
-
+```
 Apart from adding a compiler directive to data definitions, writing code for the Parallella is pretty much the same as for any other machine. For instance declare structures as follows:
 
-<pre style="margin-left: 40px">struct __attribute__((aligned(8))) string {
+```
+struct __attribute__((aligned(8))) string {
     string *next;
     char s[STRINGMAX];
 };
-</pre>
+```
 
 ### Initializing shared memory and loading the code for each core
 
 host_main.c contains the procedure calls for initializing memory, loading the LISP interpreter onto the device and printing out the results. For a change, the main procedure includes a few comments!
 
-<pre style="margin-left: 40px">int main(int argc, char *argv[]) {
+```
+int main(int argc, char *argv[]) {
     int rows, cols, result;
     char *code, filename[64];
     e_platform_t platform;
@@ -123,11 +125,12 @@ host_main.c contains the procedure calls for initializing memory, loading the LI
     }
     e_finalize();
 }
-</pre>
+```
 
 Prior to loading the interpreter, the data structures needed to run LISP on each core are loaded into shared memory. The main data type for constructing linked lists is "structure node" which when in use will be one of the types enumerated in the file structures.h:
 
-<pre style="margin-left: 40px">enum ltype {PAIR, LIST, SYM, SUBR, FSUBR, LAMBDA, INT, NIL, TEE, ENV, FREE};
+```
+enum ltype {PAIR, LIST, SYM, SUBR, FSUBR, LAMBDA, INT, NIL, TEE, ENV, FREE};
 
 struct node {
     node *next;
@@ -155,11 +158,12 @@ struct node {
         };
     };
 };
-</pre>
+```
 
 An array of this structure is defined in advance and stored with the other data needed by the interpreter in "structure edata":
 
-<pre style="padding-left: 30px;">struct edata {
+```
+struct edata {
     int id;
     int ememory_size;
     int node_size;
@@ -181,20 +185,22 @@ An array of this structure is defined in advance and stored with the other data 
     node freeNodeArray[FREEOBJECT];
     namestr freeNameArray[FREENAME];
 };
-</pre>
+```
 
 In addition to freeNodeArray, two other arrays are defined called freeNameArray and freeStringArray. These arrays will eventually be converted to lists (the freelists) and form the basis for memory allocation.
 
 The edata structure for each core is accessible via structure ememory. As far as I understand, structure ememory can take up to 16M of shared memory starting at 0x8f000000\. However, this memory will become corrupted by 'C' functions that call malloc internally.
 
-<pre style="margin-left: 40px">struct ememory {
+```
+struct ememory {
     edata data[NCORES];
 };
-</pre>
+```
 
 Shared memory is initialised by function init_ememory located in libhost.c. This procedure allocates space for the ememory data structure, loads the code for each core into the string, memory->data[coreID].code, and then initialises the freelists. The code directory contains the LISP program to run on each core - p0.lisp to p15.lisp. If the plisp shell command is passed a filename then this file is interpreted on each core instead.
 
-<pre style="margin-left: 40px">ememory *init_ememory(int argc, char *argv[], int rows, int cols) {
+```
+ememory *init_ememory(int argc, char *argv[], int rows, int cols) {
     char *code, filename[128];
     ememory *memory = (ememory *)calloc(1, sizeof(ememory));
     if (!memory) {
@@ -223,13 +229,13 @@ Shared memory is initialised by function init_ememory located in libhost.c. This
     createNameFreelist(memory, rows, cols);
     return memory;
 }
-</pre>
+```
 
 ### Initializing the freelists
 
 The freelists are created from the arrays freeNodeArray, freeNameArray and freeStringArray. For example, the procedure createFreelist, will make the node->next of freeNodeArray[n] point to freeNodeArray[n+1] thus creating a linked list. The procedure device_ptr, referenced below, converts a host pointer to a device pointer.
 
-<pre style="margin-left: 40px">
+```
 //
 // create the freelist for node allocation on the device
 //
@@ -253,13 +259,14 @@ void createFreelist(ememory *memory, int rows, int cols) {
         }
     }
 }
-</pre>
+```
 
 ### Accessing shared memory on each core
 
 The function coreInit in libdevice.c, initialises the pointers to the freelists:
 
-<pre style="margin-left: 40px">#define BUF_ADDRESS 0x8f000000
+```
+#define BUF_ADDRESS 0x8f000000
 
 char *coreInit(int argc, char *argv[], int cid) {
     id = cid;
@@ -269,11 +276,12 @@ char *coreInit(int argc, char *argv[], int cid) {
     namefreelist = &memory->data[id].freeNameArray[0];
     return &memory->data[id].code[0];
 }
-</pre>
+```
 
 Allocating items from each of the freelists is quite straight forward. For instance, the procedure newnode shown below, allocates nodes of a particular type. Lists are built by linking together nodes created by this procedure.
 
-<pre style="margin-left: 40px">node *omalloc(void) {
+```
+node *omalloc(void) {
     if (freelist isnt NULL) {
         return (node *)popFree((stack **)(&freelist));
     }
@@ -303,11 +311,22 @@ node *newnode(enum ltype type) {
     allocated = n;
     return n;
 }
-</pre>
+
+node *newnode(enum ltype type) {
+    node *n;
+    n = (node *) node_malloc();
+    n->type = type;
+    n->marked = 0;
+    next(n) = allocated;
+    allocated = n;
+    return n;
+}
+```
 
 The freelists are treated as stacks and free items popped from a freelist when needed. During GC, unused items are popped back onto the appropriate freelist. A list (named allocated) is kept of all the currently allocated nodes for use during GC.
 
-<pre style="margin-left: 40px">struct stack {
+```
+struct stack {
     void *next;
 };
 
@@ -325,18 +344,20 @@ stack *popFree(stack **stk) {
     item->next = NULL;
     return item;
 }
-</pre>
+```
 
 ### The REPL and global variables (libplisp.c)
 
 When the REPL starts running the first function called is init_lisp which initialises the main global variables - NULLPTR, nil, tee and the history list. The NULLPTR terminates lists and nil and tee are important for many list processing functions.
 
-<pre style="margin-left: 40px">void init_lisp(void);
-</pre>
+```
+void init_lisp(void);
+```
 
 After initializing global variables, the LISP code in the input string is interpreted and the results of processing added to the history list along with each input expression. Provided init_lisp is called, the REPL can be redefined in any way you like. In future blog posts the REPL is redefined to demonstrate the procedures contained in libplisp.c.
 
-<pre style="margin-left: 40px">void REPL(char *input) {
+```
+void REPL(char *input) {
     node *top_env = init_lisp(), *val, *l;
     mark_expr(globals, PERMANENT);
     mark_expr(NULLPTR, PERMANENT);
@@ -352,11 +373,12 @@ After initializing global variables, the LISP code in the input string is interp
         free_unmarked(&allocated);
     }
 }
-</pre>
+```
 
 The REPL is called by function main located in device_main.c.
 
-<pre style="margin-left: 40px">int main(int argc, char *argv[]) {
+```
+int main(int argc, char *argv[]) {
     unsigned int row, col, id;
     char *input;
     //
@@ -377,13 +399,13 @@ The REPL is called by function main located in device_main.c.
     setflag("Exited normally!");
     return 0;
 }
-</pre>
+```
 
 ### Printing out the history list on the host (libhost.c)
 
 When processing has finished, the history list for each core is printed out after uploading the ememory structure from the device. The code to handle lists is pretty much the same except that procedures are needed for converting between host and device pointers so that structure elements can be accessed. The values of important global variables are also printed out such as the size of the ememory data structure and the number of nodes allocated. All of this happens in function process_ememory.
 
-<pre style="margin-left: 40px">
+```
 void process_ememory(e_mem_t *emem, ememory *memory, int rows, int cols) {
     e_read(emem, 0, 0, 0x0, memory, sizeof(ememory));
     for (int i=0; i<rows; i++) {
@@ -404,7 +426,7 @@ void process_ememory(e_mem_t *emem, ememory *memory, int rows, int cols) {
         }
     }
 }
-</pre>
+```
 
 ### Summary
 
