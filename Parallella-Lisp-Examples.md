@@ -2,5 +2,7 @@ To see the output after evaluating one of the files in the tests directory, clic
 
 * [eval.lisp](http://bi-api0.rhcloud.com/plisp/eval)
 * [functions.lisp](http://bi-api0.rhcloud.com/plisp/functions)
-* [functions.lisp](http://bi-api0.rhcloud.com/plisp/functions/hello-world)
+* [hello-world.lisp](http://bi-api0.rhcloud.com/plisp/hello-world)
+* [loop.lisp](http://bi-api0.rhcloud.com/plisp/loop)
+* [math.lisp](http://bi-api0.rhcloud.com/plisp/math)
 * [ycomb.lisp](http://bi-api0.rhcloud.com/plisp/ycomb)
