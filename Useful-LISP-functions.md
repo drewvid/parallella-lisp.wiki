@@ -39,13 +39,6 @@
 (defun caddr (lst) (car (cdr (cdr lst))))
 (defun caddar (lst) (car (cdr (cdr (car lst)))))
 
-(defun apply (f args)
-    (block
-      (f car(args))
-      (funcall f (car (cdr args)))
-    )
-)
-
 (defun reverse- (zero lst)
   (if (null lst) zero
       (reverse- (cons (car lst) zero) (cdr lst))))
