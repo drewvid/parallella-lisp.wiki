@@ -147,7 +147,7 @@
 (define length2
   (lambda (L)
     (if L
-        (+ 1 (length (cdr L)))
+        (+ 1 (length2 (cdr L)))
       0)))
 
 (defun intersect (set1 set2)
