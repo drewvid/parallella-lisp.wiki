@@ -286,7 +286,7 @@
        (/ (abs (* x y)) (gcd x y)))
 
 (defun iota (start end)
- 	(if (<= start end)
+ 	(if (< start end)
 		(cons start (iota (+ 1 start) end))
 		nil
 	)
