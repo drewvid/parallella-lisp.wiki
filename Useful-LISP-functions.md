@@ -72,7 +72,7 @@
 
 (defun append2 (x y)
     (cond ((null x) y)
-          (t (cons (car x) (append (cdr x) y)))))
+          (t (cons (car x) (append2 (cdr x) y)))))
 
 (defun filter (pred lst)
   (cond ((null lst) ())
